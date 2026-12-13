@@ -15,37 +15,22 @@ public class SearchApp {
 
     public static void main(String[] args){
         System.out.println("Run application");
-        ObjectMapper mapper = new ObjectMapper();
         DocIndex docIndex = new DocIndex();
 
         String pthStr = "/Users/fm/Projects/search-engine/src/main/resources/ag_news.jsonl";
-        List<String> dataLines = new ArrayList<>();
-        Path pth = Path.of(pthStr);
-        List<JsonNode> documents = new ArrayList<>();
 
-        try {
-            dataLines = Files.readAllLines(pth);
-            System.out.println("Read documents: " + dataLines.size());
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        for (String jsonString : dataLines) {
-            try {
-                JsonNode rootNode = mapper.readTree(jsonString);
-                documents.add(rootNode);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }
+        Reader reader = new Reader();
+        List<JsonNode> documents = reader.readFolder(pthStr);
 
         for (JsonNode document: documents) {
             docIndex.addDocument(document);
         }
 
-        docIndex.printStats();
+        //docIndex.printStats();
 
-        docIndex.findTerm("son");
+
+        List<String> terms = new ArrayList<String>(List.of( "lindth", "killer"));
+        docIndex.findTerms(terms);
 
     }
 }

@@ -1,13 +1,10 @@
 /*
-A basic class to create inverted index
+A basic class of inverted index
  */
 
 package minisearch.core;
 
-import java.util.Map;
-import java.util.HashMap;
-import java.util.List;
-import java.util.ArrayList;
+import java.util.*;
 
 
 public class Index {
@@ -61,14 +58,14 @@ public class Index {
         }
     }
 
-    public List<String> findTerms(List<String> terms) {
+    public Map<String, Float> findTerms(List<String> terms) {
         /*
         Calculate BM25 of the query
          */
         Map<String, Float> findings = new HashMap<String, Float>();
+
         for (String term : terms) {
             // берём очередной терм в запросе
-
             PostingList pl = this.postingMap.get(term);
             if (pl == null) {
                 // надо продумать что тут должно быть
@@ -90,10 +87,8 @@ public class Index {
                     );
                 }
             }
-
-
         }
-
+        return findings;
     }
 
 }
